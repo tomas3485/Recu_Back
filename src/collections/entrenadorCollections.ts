@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import {
   COLLECTION_POKEMONS,
   COLLECTION_ENTRENADORES,
-  COLLECTION_OWNEDPOKEMOSN,
+  COLLECTION_OWNEDPOKEMONS,
 } from "../utils";
 import { Trainer } from "../types/trainer";
 import { randomInt } from "crypto";
@@ -65,7 +65,7 @@ export const catchPokemon = async (
     throw new Error("No puedes caputrar mas de 6 pokemons");
   }
 
-  const insertedId = await db.collection(COLLECTION_OWNEDPOKEMOSN).insertOne({
+  const insertedId = await db.collection(COLLECTION_OWNEDPOKEMONS).insertOne({
     pokemon: pokemonId,
     attack: randomInt(1, 100),
     nickname,
@@ -82,14 +82,14 @@ export const catchPokemon = async (
       { $addToSet: { pokemons: insertedId.insertedId.toString() } }
     );
   return getDB()
-    .collection(COLLECTION_OWNEDPOKEMOSN)
+    .collection(COLLECTION_OWNEDPOKEMONS)
     .findOne({ _id: insertedId.insertedId });
 };
 
 export const freePokemon = async (ownedPokemonId: string, userId: string) => {
   const db = getDB();
   const idPokemon = await db
-    .collection(COLLECTION_OWNEDPOKEMOSN)
+    .collection(COLLECTION_OWNEDPOKEMONS)
     .findOne({ _id: new ObjectId(ownedPokemonId) });
   if (!idPokemon) throw new Error("no existe ownedPokem con ese id");
 
@@ -99,7 +99,7 @@ export const freePokemon = async (ownedPokemonId: string, userId: string) => {
 
   if (trainer?.pokemons.find((id: any) => id == ownedPokemonId)) {
     await db
-      .collection(COLLECTION_OWNEDPOKEMOSN)
+      .collection(COLLECTION_OWNEDPOKEMONS)
       .deleteOne({ _id: new ObjectId(ownedPokemonId) });
 
     await db

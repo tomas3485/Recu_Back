@@ -14,7 +14,7 @@ import { signToken } from "../auth";
 import { getDB } from "../db/db";
 import { ObjectId } from "mongodb";
 import { OwnedPokemon } from "../types/ownedPokemon";
-import { COLLECTION_OWNEDPOKEMOSN, COLLECTION_POKEMONS } from "../utils";
+import { COLLECTION_OWNEDPOKEMONS, COLLECTION_POKEMONS } from "../utils";
 import { Trainer } from "../types/trainer";
 
 export const resolvers: IResolvers = {
@@ -79,7 +79,7 @@ export const resolvers: IResolvers = {
     pokemons: (parent: Trainer) => {
       const idPokemon = parent.pokemons.map((id) => new ObjectId(id));
       return getDB()
-        .collection(COLLECTION_OWNEDPOKEMOSN)
+        .collection(COLLECTION_OWNEDPOKEMONS)
         .find({ _id: { $in: idPokemon } })
         .toArray();
     },

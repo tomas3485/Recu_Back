@@ -2,24 +2,24 @@ import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import { getDB } from "./db/db";
 import { ObjectId } from "mongodb";
-import {COLLECTION_ENTRENADORES } from "../src/utils";
+import {COLLECTION_ENTRENADORES } from "./utils";
 
 dotenv.config();
 
-const SUPER_SECRETO = process.env.SECRET;
+const SECRET = process.env.SECRET;
 
 type TokenPayload = {
   userId: string;
 };
 
 export const signToken = (userId: string) =>
-  jwt.sign({ userId }, SUPER_SECRETO!, { expiresIn: "1h" });
+  jwt.sign({ userId }, SECRET!, { expiresIn: "1h" });
 
 export const verifyToken = (token: string): TokenPayload | null => {
   try {
-    if (!SUPER_SECRETO)
+    if (!SECRET)
       throw new Error("SECRET is not defined in environment variables");
-    return jwt.verify(token, SUPER_SECRETO) as TokenPayload;
+    return jwt.verify(token, SECRET) as TokenPayload;
   } catch (err) {
     return null;
   }
