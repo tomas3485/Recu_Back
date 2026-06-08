@@ -18,7 +18,7 @@ export const signToken = (userId: string) =>
 export const verifyToken = (token: string): TokenPayload | null => {
   try {
     if (!SECRET)
-      throw new Error("SECRET is not defined in environment variables");
+      throw new Error("no secreto");
     return jwt.verify(token, SECRET) as TokenPayload;
   } catch (err) {
     return null;

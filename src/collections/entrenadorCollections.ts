@@ -15,7 +15,7 @@ export const createUser = async (name: string, password: string) => {
     .collection(COLLECTION_ENTRENADORES)
     .findOne({ name });
 
-  if (findUserByEmail) throw new Error("Usuario con email ya registrado");
+  if (findUserByEmail) throw new Error("email ya existe");
 
   const passwordEncriptada = await bcrypt.hash(password, 10);
 
@@ -55,14 +55,14 @@ export const catchPokemon = async (
   const pokemon = await db
     .collection(COLLECTION_POKEMONS)
     .findOne({ _id: new ObjectId(pokemonId) });
-  if (!pokemon) throw new Error("No exsite ese Pokemon");
+  if (!pokemon) throw new Error("ese pokemon no existe socio");
 
   const entrenador = await db
     .collection<Trainer>(COLLECTION_ENTRENADORES)
     .findOne({ _id: new ObjectId(userId) });
 
-  if (entrenador && entrenador.pokemons.length > 6) {
-    throw new Error("No puedes caputrar mas de 6 pokemons");
+  if (entrenador && entrenador.pokemons.length >=6) {
+    throw new Error("No puedes capturar mas de 6 pokemons");
   }
 
   const insertedId = await db.collection(COLLECTION_OWNEDPOKEMONS).insertOne({
@@ -91,7 +91,7 @@ export const freePokemon = async (ownedPokemonId: string, userId: string) => {
   const idPokemon = await db
     .collection(COLLECTION_OWNEDPOKEMONS)
     .findOne({ _id: new ObjectId(ownedPokemonId) });
-  if (!idPokemon) throw new Error("no existe ownedPokem con ese id");
+  if (!idPokemon) throw new Error("no tienes un pokemon con ese id");
 
   const trainer = await db
     .collection(COLLECTION_ENTRENADORES)

@@ -42,7 +42,7 @@ export const resolvers: IResolvers = {
 
     login: async (_, { name, password }) => {
       const user = await validateUser(name, password);
-      if (!user) throw new Error("Invalid credentials");
+      if (!user) throw new Error("La contraseña no vale");
       return signToken(user._id.toString());
     },
 
@@ -51,17 +51,17 @@ export const resolvers: IResolvers = {
       { name, description, height, weight, types },
       { user }
     ) => {
-      if (!user) throw new Error("You must be logged in to create Pokemo");
+      if (!user) throw new Error("logeate burro");
       return await createPokemon(name, description, height, weight, types);
     },
 
     catchPokemon: async (_, { pokemonId, nickname }, { user }) => {
-      if (!user) throw new Error("You must be logged in to create Pokemon");
+      if (!user) throw new Error("logeate animal");
       return await catchPokemon(pokemonId, nickname, user._id.toString());
     },
 
     freePokemon: async (_, { ownedPokemonId }, { user }) => {
-      if (!user) throw new Error("You must be logged");
+      if (!user) throw new Error("logeate puñetas");
       return freePokemon(ownedPokemonId, user._id.toString());
     },
   },

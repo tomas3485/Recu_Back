@@ -18,7 +18,7 @@ const start = async () => {
   });
 
   await server.listen({ port: 4000 });
-  console.log("GQL en el puerto", 4000);
+  console.log("GQL en puerto", 4000);
 };
 
 
